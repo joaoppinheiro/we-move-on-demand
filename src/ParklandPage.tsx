@@ -92,37 +92,55 @@ function Hero() {
       />
       {photoLoaded && <div className="absolute inset-0 -z-10 bg-black/60" aria-hidden="true" />}
 
-      <div className="max-w-6xl mx-auto px-5 lg:px-8 pt-10 pb-12 lg:py-24 grid lg:grid-cols-2 gap-8 lg:gap-10 items-center">
-        <div>
+      <div className="max-w-6xl mx-auto px-5 lg:px-8 pt-10 pb-12 lg:py-24 grid gap-8 lg:gap-x-12 lg:gap-y-8 lg:grid-cols-2 items-center">
+        {/* Mobile order: headline, photo, CTAs. Desktop: headline and CTAs on the left, photo on the right. */}
+        <div className="lg:col-start-1 lg:row-start-1 lg:self-end">
           <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-white/80 mb-4">
             <MapPin className="w-4 h-4 text-[#e8475f]" aria-hidden="true" />
             Moving company in Parkland, FL
           </p>
-          <h1 className="text-4xl sm:text-5xl font-bold tracking-tight leading-[1.05] mb-4">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.05] mb-4">
             Moving in <span className="text-[#e8475f]">Parkland?</span>
             <br />
             Start with an in-home estimate.
           </h1>
-          <p className="text-lg text-white/85 mb-7 max-w-md">
+          <p className="text-lg text-white/85 max-w-md">
             Personal attention from the owner, Eduardo, for your Parkland home.
           </p>
+        </div>
 
-          <div className="flex flex-col sm:flex-row gap-3 mb-7">
+        <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1 w-full max-w-[400px] mx-auto lg:max-w-none lg:mx-0">
+          <div className="relative aspect-[4/5] bg-white rounded-3xl overflow-hidden shadow-2xl">
+            <img
+              src="/images/eduardo-2-640.webp"
+              srcSet="/images/eduardo-2-480.webp 480w, /images/eduardo-2-640.webp 640w, /images/eduardo-2.webp 762w"
+              sizes="(min-width: 1024px) 520px, 90vw"
+              alt="Eduardo, owner of We Move On Demand"
+              className="absolute inset-0 w-full h-full object-cover object-top"
+              width="640"
+              height="1720"
+              fetchPriority="high"
+            />
+          </div>
+        </div>
+
+        <div className="lg:col-start-1 lg:row-start-2">
+          <div className="flex flex-col sm:flex-row gap-3 mb-6">
+            <a
+              href={PHONE_TEL}
+              className="inline-flex justify-center items-center gap-2 bg-white hover:bg-white/90 text-[#151735] text-sm font-bold uppercase tracking-widest px-6 py-4 rounded-full transition-colors"
+            >
+              <Phone className="w-4 h-4" aria-hidden="true" />
+              Talk to the Owner
+            </a>
             <button
               type="button"
               onClick={scrollToEstimate}
-              className="inline-flex justify-center items-center gap-2 bg-[#a02135] hover:bg-[#c41e46] text-white text-sm font-semibold uppercase tracking-widest px-6 py-4 rounded-full transition-colors"
+              className="inline-flex justify-center items-center gap-2 bg-[#a02135] hover:bg-[#c41e46] text-white text-sm font-bold uppercase tracking-widest px-6 py-4 rounded-full transition-colors"
             >
               Request Your In-Home Estimate
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </button>
-            <a
-              href={PHONE_TEL}
-              className="inline-flex justify-center items-center gap-2 border border-white/30 hover:bg-white/10 text-white text-sm font-semibold uppercase tracking-widest px-6 py-4 rounded-full transition-colors"
-            >
-              <Phone className="w-4 h-4" aria-hidden="true" />
-              Call Eduardo
-            </a>
           </div>
 
           <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-white/80">
@@ -135,19 +153,6 @@ function Hero() {
               BBB A+ rated
             </li>
           </ul>
-        </div>
-
-        <div className="flex justify-center lg:justify-end">
-          <img
-            src="/images/eduardo-2-640.webp"
-            srcSet="/images/eduardo-2-480.webp 480w, /images/eduardo-2-640.webp 640w, /images/eduardo-2.webp 762w"
-            sizes="(min-width: 1024px) 420px, 60vw"
-            alt="Eduardo, owner of We Move On Demand"
-            className="w-auto h-[320px] sm:h-[420px] lg:h-[520px] drop-shadow-2xl"
-            width="640"
-            height="1720"
-            fetchPriority="high"
-          />
         </div>
       </div>
     </section>
