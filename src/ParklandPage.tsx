@@ -7,27 +7,35 @@ const SOURCE = 'parkland-page';
 const BOXES_URL = '/moving-boxes#boxes';
 const RENTALS_URL = '/moving-boxes#rentals';
 const ESTIMATE_ID = 'estimate';
+const HERO_PHOTO = '/images/parkland-hero.jpg';
+
+// Single source for every Parkland Chamber of Commerce mention on this page.
+const PARKLAND_CHAMBER_TEXT = 'Proud member of the Parkland Chamber of Commerce.';
+
+// Answer to "Do you move in Parkland?" — fill in with the answer confirmed by the client.
+// The FAQ section stays hidden while this is empty, so no placeholder is ever shown to visitors.
+const PARKLAND_FAQ_ANSWER = '';
 
 const inputCls =
   'w-full bg-white border border-gray-200 rounded-xl px-4 py-3 text-[#0A0A0A] placeholder:text-gray-500 focus:outline-none focus:border-[#a02135] focus:ring-2 focus:ring-[#a02135]/10 transition-all disabled:opacity-60';
 
 const services = [
   {
-    title: 'Moving',
+    title: 'Moving in Parkland',
     text: 'Local and statewide Florida moving, with careful handling of furniture and belongings.',
     icon: Truck,
     img: '/images/movers-truck.jpg',
     alt: 'We Move On Demand team at work',
   },
   {
-    title: 'Packing & Unpacking',
+    title: 'Packing & Unpacking in Parkland',
     text: 'Professional assistance tailored to the customer’s needs.',
     icon: PackageOpen,
     img: '/images/movers-furniture.jpg',
     alt: 'We Move On Demand movers handling furniture with care',
   },
   {
-    title: 'Storage',
+    title: 'Storage in Parkland',
     text: 'Options for customers who need storage as part of their move.',
     icon: Warehouse,
     img: '/images/storage.jpg',
@@ -68,16 +76,33 @@ function Header() {
 }
 
 function Hero() {
+  // The photo is optional: until /images/parkland-hero.jpg loads, the navy gradient is the background
+  // and no dark overlay is applied. A missing file leaves the layout untouched.
+  const [photoLoaded, setPhotoLoaded] = useState(false);
+
   return (
-    <section className="bg-[#151735] text-white overflow-hidden">
+    <section className="relative isolate bg-gradient-to-br from-[#151735] via-[#151735] to-[#0b0c1f] text-white overflow-hidden">
+      <img
+        src={HERO_PHOTO}
+        alt=""
+        aria-hidden="true"
+        onLoad={() => setPhotoLoaded(true)}
+        onError={() => setPhotoLoaded(false)}
+        className={`absolute inset-0 -z-20 w-full h-full object-cover ${photoLoaded ? '' : 'hidden'}`}
+      />
+      {photoLoaded && <div className="absolute inset-0 -z-10 bg-black/60" aria-hidden="true" />}
+
       <div className="max-w-6xl mx-auto px-5 lg:px-8 py-14 lg:py-24 grid lg:grid-cols-2 gap-10 items-center">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-white/60 mb-4">Parkland, Florida</p>
+          <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-white/80 mb-4">
+            <MapPin className="w-4 h-4 text-[#e8475f]" aria-hidden="true" />
+            Moving company in Parkland, FL
+          </p>
           <h1 className="text-4xl sm:text-5xl font-bold tracking-tight leading-tight mb-4">
-            Moving Services in <span className="text-[#e8475f]">Parkland</span>
+            Moving in <span className="text-[#e8475f]">Parkland</span>? Start with an in-home estimate.
           </h1>
           <p className="text-lg sm:text-xl text-white/85 font-medium mb-6">
-            Personal Attention. Thoughtful Planning. Care for Your Home.
+            Personal attention from the owner, Eduardo, and careful planning for your Parkland home.
           </p>
           <p className="text-white/80 leading-relaxed mb-4">
             Your move starts with a conversation with Eduardo, the owner. During your in-home estimate, he’ll walk
@@ -109,18 +134,19 @@ function Hero() {
 
           <p className="text-sm text-white/70 flex items-center gap-2">
             <ShieldCheck className="w-4 h-4 text-[#e8475f] shrink-0" aria-hidden="true" />
-            Proud member of the Parkland Chamber of Commerce.
+            {PARKLAND_CHAMBER_TEXT}
           </p>
         </div>
 
         <div className="flex justify-center">
-          <div className="bg-[#F3F3F1] rounded-3xl w-full max-w-sm overflow-hidden">
+          {/* Transparent cutout (the webp variants keep eduardo-hero.png's alpha channel), shown directly over the background. */}
+          <div className="w-full max-w-sm">
             <img
               src="/images/eduardo-hero-960.webp"
               srcSet="/images/eduardo-hero-640.webp 640w, /images/eduardo-hero-960.webp 960w, /images/eduardo-hero-1152.webp 1152w"
               sizes="(min-width: 1024px) 384px, 90vw"
               alt="Eduardo, owner of We Move On Demand"
-              className="w-full h-auto"
+              className="w-full h-auto drop-shadow-2xl"
               width="960"
               height="1280"
               fetchPriority="high"
@@ -154,6 +180,55 @@ function Services() {
               </div>
             </article>
           ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function WhyParkland() {
+  return (
+    <section className="bg-[#F3F3F1] py-16 lg:py-24">
+      <div className="max-w-6xl mx-auto px-5 lg:px-8">
+        <div className="text-center mb-12">
+          <h2 className="text-3xl lg:text-4xl font-bold tracking-tight text-[#0A0A0A]">Why Parkland homeowners plan with us</h2>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-6">
+          <div className="bg-white rounded-3xl p-8">
+            <div className="w-12 h-12 rounded-xl bg-[#a02135]/10 flex items-center justify-center mb-5">
+              <MapPin className="w-6 h-6 text-[#a02135]" aria-hidden="true" />
+            </div>
+            <h3 className="text-xl font-bold text-[#0A0A0A] mb-2">In-home estimate with Eduardo</h3>
+            <p className="text-gray-600 leading-relaxed">
+              Your move starts with a conversation with Eduardo, the owner, who walks through your needs during the
+              in-home estimate.
+            </p>
+          </div>
+
+          <div className="bg-white rounded-3xl p-8">
+            <div className="w-12 h-12 rounded-xl bg-[#a02135]/10 flex items-center justify-center mb-5">
+              <ShieldCheck className="w-6 h-6 text-[#a02135]" aria-hidden="true" />
+            </div>
+            <h3 className="text-xl font-bold text-[#0A0A0A] mb-2">Parkland Chamber of Commerce</h3>
+            <p className="text-gray-600 leading-relaxed">{PARKLAND_CHAMBER_TEXT}</p>
+          </div>
+
+          <div className="bg-white rounded-3xl p-8 flex flex-col">
+            <div className="w-12 h-12 rounded-xl bg-[#a02135]/10 flex items-center justify-center mb-5">
+              <CheckCircle className="w-6 h-6 text-[#a02135]" aria-hidden="true" />
+            </div>
+            <h3 className="text-xl font-bold text-[#0A0A0A] mb-2">Better Business Bureau</h3>
+            <a
+              href={BBB_PROFILE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 font-semibold text-[#a02135] underline underline-offset-4 hover:text-[#c41e46] transition-colors"
+            >
+              View our BBB profile
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -222,8 +297,9 @@ function LocalConnection() {
           <h2 className="text-3xl font-bold tracking-tight mb-4">Serving Parkland and All of Florida</h2>
           <p className="text-white/80 leading-relaxed mb-4">
             We Move On Demand is proud to serve Parkland homeowners and businesses with local and statewide moving,
-            packing, and storage. We are a proud member of the Parkland Chamber of Commerce.
+            packing, and storage.
           </p>
+          <p className="text-white/80 leading-relaxed mb-4">{PARKLAND_CHAMBER_TEXT}</p>
           <a
             href={BBB_PROFILE_URL}
             target="_blank"
@@ -254,6 +330,22 @@ function LocalConnection() {
               {LEAD_EMAIL}
             </a>
           </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function FAQ() {
+  if (!PARKLAND_FAQ_ANSWER) return null;
+
+  return (
+    <section className="bg-white py-16 lg:py-20">
+      <div className="max-w-3xl mx-auto px-5 lg:px-8">
+        <h2 className="text-3xl font-bold tracking-tight text-[#0A0A0A] text-center mb-8">Frequently Asked Questions</h2>
+        <div className="border border-gray-200 rounded-2xl p-6">
+          <h3 className="text-lg font-bold text-[#0A0A0A] mb-2">Do you move in Parkland?</h3>
+          <p className="text-gray-600 leading-relaxed">{PARKLAND_FAQ_ANSWER}</p>
         </div>
       </div>
     </section>
@@ -472,8 +564,10 @@ export default function ParklandPage() {
       <main>
         <Hero />
         <Services />
+        <WhyParkland />
         <PackingOptions />
         <LocalConnection />
+        <FAQ />
         <Estimate />
       </main>
       <Footer />
