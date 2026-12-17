@@ -12,7 +12,7 @@ const HERO_PHOTO = '/images/parkland-hero.jpg';
 // Single source for every Parkland Chamber of Commerce mention on this page.
 const PARKLAND_CHAMBER_TEXT = 'Proud member of the Parkland Chamber of Commerce.';
 
-// Answer to "Do you move in Parkland?" — fill in with the answer confirmed by the client.
+// Answer to "Do you move in Parkland?". Fill in with the answer confirmed by the client.
 // The FAQ section stays hidden while this is empty, so no placeholder is ever shown to visitors.
 const PARKLAND_FAQ_ANSWER = '';
 
@@ -92,29 +92,22 @@ function Hero() {
       />
       {photoLoaded && <div className="absolute inset-0 -z-10 bg-black/60" aria-hidden="true" />}
 
-      <div className="max-w-6xl mx-auto px-5 lg:px-8 py-14 lg:py-24 grid lg:grid-cols-2 gap-10 items-center">
+      <div className="max-w-6xl mx-auto px-5 lg:px-8 pt-10 pb-12 lg:py-24 grid lg:grid-cols-2 gap-8 lg:gap-10 items-center">
         <div>
           <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-white/80 mb-4">
             <MapPin className="w-4 h-4 text-[#e8475f]" aria-hidden="true" />
             Moving company in Parkland, FL
           </p>
-          <h1 className="text-4xl sm:text-5xl font-bold tracking-tight leading-tight mb-4">
-            Moving in <span className="text-[#e8475f]">Parkland</span>? Start with an in-home estimate.
+          <h1 className="text-4xl sm:text-5xl font-bold tracking-tight leading-[1.05] mb-4">
+            Moving in <span className="text-[#e8475f]">Parkland?</span>
+            <br />
+            Start with an in-home estimate.
           </h1>
-          <p className="text-lg sm:text-xl text-white/85 font-medium mb-6">
-            Personal attention from the owner, Eduardo, and careful planning for your Parkland home.
-          </p>
-          <p className="text-white/80 leading-relaxed mb-4">
-            Your move starts with a conversation with Eduardo, the owner. During your in-home estimate, he’ll walk
-            through your needs, discuss items requiring special attention, and help plan the services that fit your
-            home and schedule.
-          </p>
-          <p className="text-white/80 leading-relaxed mb-8">
-            Choose from moving, professional packing and unpacking, and storage options, with direct access to the
-            owner throughout the planning process.
+          <p className="text-lg text-white/85 mb-7 max-w-md">
+            Personal attention from the owner, Eduardo, for your Parkland home.
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-3 mb-8">
+          <div className="flex flex-col sm:flex-row gap-3 mb-7">
             <button
               type="button"
               onClick={scrollToEstimate}
@@ -132,26 +125,29 @@ function Hero() {
             </a>
           </div>
 
-          <p className="text-sm text-white/70 flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-[#e8475f] shrink-0" aria-hidden="true" />
-            {PARKLAND_CHAMBER_TEXT}
-          </p>
+          <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-white/80">
+            <li className="inline-flex items-center gap-2">
+              <ShieldCheck className="w-4 h-4 text-[#e8475f]" aria-hidden="true" />
+              Parkland Chamber of Commerce member
+            </li>
+            <li className="inline-flex items-center gap-2">
+              <CheckCircle className="w-4 h-4 text-[#e8475f]" aria-hidden="true" />
+              BBB A+ rated
+            </li>
+          </ul>
         </div>
 
-        <div className="flex justify-center">
-          {/* Transparent cutout (the webp variants keep eduardo-hero.png's alpha channel), shown directly over the background. */}
-          <div className="w-full max-w-sm">
-            <img
-              src="/images/eduardo-hero-960.webp"
-              srcSet="/images/eduardo-hero-640.webp 640w, /images/eduardo-hero-960.webp 960w, /images/eduardo-hero-1152.webp 1152w"
-              sizes="(min-width: 1024px) 384px, 90vw"
-              alt="Eduardo, owner of We Move On Demand"
-              className="w-full h-auto drop-shadow-2xl"
-              width="960"
-              height="1280"
-              fetchPriority="high"
-            />
-          </div>
+        <div className="flex justify-center lg:justify-end">
+          <img
+            src="/images/eduardo-2-640.webp"
+            srcSet="/images/eduardo-2-480.webp 480w, /images/eduardo-2-640.webp 640w, /images/eduardo-2.webp 762w"
+            sizes="(min-width: 1024px) 420px, 60vw"
+            alt="Eduardo, owner of We Move On Demand"
+            className="w-auto h-[320px] sm:h-[420px] lg:h-[520px] drop-shadow-2xl"
+            width="640"
+            height="1720"
+            fetchPriority="high"
+          />
         </div>
       </div>
     </section>
@@ -187,47 +183,71 @@ function Services() {
 }
 
 function WhyParkland() {
+  const checks = [
+    'Licensed & insured (FL reg. IM1733)',
+    'In-home estimate with the owner',
+    'Professional packing & unpacking',
+    'Storage options for your move',
+    'Local and statewide Florida moving',
+    'Careful handling of furniture and belongings',
+  ];
+
   return (
     <section className="bg-[#F3F3F1] py-16 lg:py-24">
       <div className="max-w-6xl mx-auto px-5 lg:px-8">
         <div className="text-center mb-12">
-          <h2 className="text-3xl lg:text-4xl font-bold tracking-tight text-[#0A0A0A]">Why Parkland homeowners plan with us</h2>
+          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-gray-500 mb-3">Trusted &amp; Local</p>
+          <h2 className="text-3xl lg:text-4xl font-bold tracking-tight text-[#0A0A0A]">Why plan your Parkland move with us</h2>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-6">
-          <div className="bg-white rounded-3xl p-8">
-            <div className="w-12 h-12 rounded-xl bg-[#a02135]/10 flex items-center justify-center mb-5">
-              <MapPin className="w-6 h-6 text-[#a02135]" aria-hidden="true" />
+        <div className="grid lg:grid-cols-3 gap-6">
+          {/* Chamber: the local authority signal, given the most room. */}
+          <div className="bg-[#151735] text-white rounded-3xl p-8 flex flex-col">
+            <div className="w-14 h-14 rounded-2xl bg-white/10 ring-1 ring-white/15 flex items-center justify-center mb-6">
+              <ShieldCheck className="w-7 h-7 text-[#e8475f]" aria-hidden="true" />
             </div>
-            <h3 className="text-xl font-bold text-[#0A0A0A] mb-2">In-home estimate with Eduardo</h3>
-            <p className="text-gray-600 leading-relaxed">
-              Your move starts with a conversation with Eduardo, the owner, who walks through your needs during the
-              in-home estimate.
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/60 mb-2">Local Authority</p>
+            <h3 className="text-2xl font-bold mb-3">Parkland Chamber of Commerce</h3>
+            <p className="text-white/80 leading-relaxed mt-auto">{PARKLAND_CHAMBER_TEXT}</p>
+          </div>
+
+          {/* BBB: the trust badge, styled like the home page's A+ rating. */}
+          <div className="bg-white rounded-3xl p-8 flex flex-col border border-gray-200">
+            <div className="flex items-center gap-4 mb-6">
+              <div className="bg-[#151735] rounded-2xl p-3">
+                <img src="/images/bbb-logo-white.webp" alt="Better Business Bureau" className="h-14 w-auto" width="82" height="130" loading="lazy" />
+              </div>
+              <div>
+                <p className="text-3xl font-bold text-[#a02135] leading-none">A+</p>
+                <p className="text-sm text-gray-500 uppercase tracking-wider mt-1">BBB Rating</p>
+              </div>
+            </div>
+            <h3 className="text-2xl font-bold text-[#0A0A0A] mb-3">Accredited and rated A+</h3>
+            <p className="text-gray-600 leading-relaxed mb-6">
+              Check our full record with the Better Business Bureau before you book.
             </p>
-          </div>
-
-          <div className="bg-white rounded-3xl p-8">
-            <div className="w-12 h-12 rounded-xl bg-[#a02135]/10 flex items-center justify-center mb-5">
-              <ShieldCheck className="w-6 h-6 text-[#a02135]" aria-hidden="true" />
-            </div>
-            <h3 className="text-xl font-bold text-[#0A0A0A] mb-2">Parkland Chamber of Commerce</h3>
-            <p className="text-gray-600 leading-relaxed">{PARKLAND_CHAMBER_TEXT}</p>
-          </div>
-
-          <div className="bg-white rounded-3xl p-8 flex flex-col">
-            <div className="w-12 h-12 rounded-xl bg-[#a02135]/10 flex items-center justify-center mb-5">
-              <CheckCircle className="w-6 h-6 text-[#a02135]" aria-hidden="true" />
-            </div>
-            <h3 className="text-xl font-bold text-[#0A0A0A] mb-2">Better Business Bureau</h3>
             <a
               href={BBB_PROFILE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 font-semibold text-[#a02135] underline underline-offset-4 hover:text-[#c41e46] transition-colors"
+              className="mt-auto inline-flex self-start items-center gap-2 bg-[#a02135] hover:bg-[#c41e46] text-white text-xs font-semibold uppercase tracking-widest px-6 py-3.5 rounded-full transition-colors"
             >
-              View our BBB profile
+              View BBB Profile
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </a>
+          </div>
+
+          {/* Checklist: the practical reasons, in one scannable list. */}
+          <div className="bg-white rounded-3xl p-8 border border-gray-200">
+            <h3 className="text-xl font-bold text-[#0A0A0A] mb-5">What you get</h3>
+            <ul className="space-y-4">
+              {checks.map((item) => (
+                <li key={item} className="flex gap-3 text-gray-700 leading-relaxed">
+                  <CheckCircle className="w-5 h-5 text-[#a02135] shrink-0 mt-0.5" aria-hidden="true" />
+                  {item}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>
@@ -299,15 +319,6 @@ function LocalConnection() {
             We Move On Demand is proud to serve Parkland homeowners and businesses with local and statewide moving,
             packing, and storage.
           </p>
-          <p className="text-white/80 leading-relaxed mb-4">{PARKLAND_CHAMBER_TEXT}</p>
-          <a
-            href={BBB_PROFILE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-white underline underline-offset-4 hover:text-[#e8475f] transition-colors"
-          >
-            View our BBB profile
-          </a>
         </div>
 
         <div className="bg-white/5 border border-white/10 rounded-3xl p-8 space-y-5">
