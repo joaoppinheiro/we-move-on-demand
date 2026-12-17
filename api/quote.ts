@@ -8,6 +8,9 @@ type QuotePayload = {
   movingDate?: string;
   fromZip?: string;
   toZip?: string;
+  fromLocation?: string;
+  toLocation?: string;
+  notes?: string;
   source?: string;
 };
 
@@ -41,6 +44,9 @@ function buildLeadHtml(payload: {
   movingDate: string;
   fromZip: string;
   toZip: string;
+  fromLocation: string;
+  toLocation: string;
+  notes: string;
   source: string;
   receivedAt: string;
 }): string {
@@ -56,6 +62,9 @@ function buildLeadHtml(payload: {
           ${payload.movingDate ? `<tr><td style="padding:8px 0;color:#888;">Moving Date</td><td>${escapeHtml(payload.movingDate)}</td></tr>` : ''}
           ${payload.fromZip ? `<tr><td style="padding:8px 0;color:#888;">From ZIP</td><td>${escapeHtml(payload.fromZip)}</td></tr>` : ''}
           ${payload.toZip ? `<tr><td style="padding:8px 0;color:#888;">To ZIP</td><td>${escapeHtml(payload.toZip)}</td></tr>` : ''}
+          ${payload.fromLocation ? `<tr><td style="padding:8px 0;color:#888;">Moving From</td><td>${escapeHtml(payload.fromLocation)}</td></tr>` : ''}
+          ${payload.toLocation ? `<tr><td style="padding:8px 0;color:#888;">Moving To</td><td>${escapeHtml(payload.toLocation)}</td></tr>` : ''}
+          ${payload.notes ? `<tr><td style="padding:8px 0;color:#888;vertical-align:top;">Notes</td><td>${escapeHtml(payload.notes)}</td></tr>` : ''}
         </table>
       </div>
       <p style="color:#999;font-size:12px;text-align:center;margin-top:16px;">wemoveondemand.com</p>
@@ -70,6 +79,9 @@ function buildLeadText(payload: {
   movingDate: string;
   fromZip: string;
   toZip: string;
+  fromLocation: string;
+  toLocation: string;
+  notes: string;
   source: string;
   receivedAt: string;
 }): string {
@@ -79,7 +91,10 @@ function buildLeadText(payload: {
     `Name:  ${payload.name}\nPhone: ${payload.phone}\nEmail: ${payload.email || '—'}\n` +
     (payload.movingDate ? `Moving Date: ${payload.movingDate}\n` : '') +
     (payload.fromZip ? `From ZIP: ${payload.fromZip}\n` : '') +
-    (payload.toZip ? `To ZIP: ${payload.toZip}\n` : '')
+    (payload.toZip ? `To ZIP: ${payload.toZip}\n` : '') +
+    (payload.fromLocation ? `Moving From: ${payload.fromLocation}\n` : '') +
+    (payload.toLocation ? `Moving To: ${payload.toLocation}\n` : '') +
+    (payload.notes ? `Notes: ${payload.notes}\n` : '')
   );
 }
 
@@ -163,6 +178,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const movingDate = (body.movingDate || '').trim();
   const fromZip = (body.fromZip || '').trim();
   const toZip = (body.toZip || '').trim();
+  const fromLocation = (body.fromLocation || '').trim().slice(0, 200);
+  const toLocation = (body.toLocation || '').trim().slice(0, 200);
+  const notes = (body.notes || '').trim().slice(0, 1000);
   const source = (body.source || 'website').trim().slice(0, 50);
 
   if (!name || name.length < 2) return res.status(400).json({ ok: false, error: 'Name is required' });
@@ -172,13 +190,13 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const receivedAt = new Date().toISOString();
 
   // Structured log = backup of every lead (visible in Vercel logs/Drain)
-  console.log('[lead]', JSON.stringify({ receivedAt, source, name, phone, email, movingDate, fromZip, toZip }));
+  console.log('[lead]', JSON.stringify({ receivedAt, source, name, phone, email, movingDate, fromZip, toZip, fromLocation, toLocation, notes }));
 
   const resend = new Resend(apiKey);
 
   // 1. Send lead notification to owner
-  const leadHtml = buildLeadHtml({ receivedAt, source, name, phone, email, movingDate, fromZip, toZip });
-  const leadText = buildLeadText({ receivedAt, source, name, phone, email, movingDate, fromZip, toZip });
+  const leadHtml = buildLeadHtml({ receivedAt, source, name, phone, email, movingDate, fromZip, toZip, fromLocation, toLocation, notes });
+  const leadText = buildLeadText({ receivedAt, source, name, phone, email, movingDate, fromZip, toZip, fromLocation, toLocation, notes });
 
   try {
     const { error: leadError } = await resend.emails.send({

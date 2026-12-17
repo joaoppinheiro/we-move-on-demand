@@ -19,6 +19,7 @@ export default defineConfig({
         main: path.resolve(__dirname, 'index.html'),
         review: path.resolve(__dirname, 'review.html'),
         'moving-boxes': path.resolve(__dirname, 'moving-boxes.html'),
+        parkland: path.resolve(__dirname, 'parkland.html'),
       },
       output: {
         manualChunks: {

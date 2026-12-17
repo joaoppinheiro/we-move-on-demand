@@ -7,6 +7,9 @@ export type QuoteFields = {
   movingDate?: string;
   fromZip?: string;
   toZip?: string;
+  fromLocation?: string;
+  toLocation?: string;
+  notes?: string;
 };
 
 type SubmitState = 'idle' | 'loading' | 'success' | 'error';

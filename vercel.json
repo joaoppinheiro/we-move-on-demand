@@ -5,6 +5,7 @@
     { "source": "/sms-consent-script", "destination": "/sms-consent-script.html" },
     { "source": "/review", "destination": "/review.html" },
     { "source": "/moving-boxes", "destination": "/moving-boxes.html" },
+    { "source": "/parkland", "destination": "/parkland.html" },
     { "source": "/((?!api/).*)", "destination": "/index.html" }
   ]
 }
