@@ -7,7 +7,6 @@ const SOURCE = 'parkland-page';
 const BOXES_URL = '/moving-boxes#boxes';
 const RENTALS_URL = '/moving-boxes#rentals';
 const ESTIMATE_ID = 'estimate';
-const HERO_PHOTO = '/images/parkland-hero.jpg';
 
 // Single source for every Parkland Chamber of Commerce mention on this page.
 const PARKLAND_CHAMBER_TEXT = 'Proud member of the Parkland Chamber of Commerce.';
@@ -24,15 +23,15 @@ const services = [
     title: 'Moving in Parkland',
     text: 'Local and statewide Florida moving, with careful handling of furniture and belongings.',
     icon: Truck,
-    img: '/images/movers-truck.jpg',
-    alt: 'We Move On Demand team at work',
+    img: '/images/parkland-moving-loading-1024.webp',
+    alt: 'We Move On Demand crew loading a truck at a home',
   },
   {
     title: 'Packing & Unpacking in Parkland',
     text: 'Professional assistance tailored to the customer’s needs.',
     icon: PackageOpen,
-    img: '/images/movers-furniture.jpg',
-    alt: 'We Move On Demand movers handling furniture with care',
+    img: '/images/parkland-packing-care-1024.webp',
+    alt: 'Movers handling furniture with care inside a home',
   },
   {
     title: 'Storage in Parkland',
@@ -76,21 +75,29 @@ function Header() {
 }
 
 function Hero() {
-  // The photo is optional: until /images/parkland-hero.jpg loads, the navy gradient is the background
-  // and no dark overlay is applied. A missing file leaves the layout untouched.
-  const [photoLoaded, setPhotoLoaded] = useState(false);
-
   return (
-    <section className="relative isolate bg-gradient-to-br from-[#151735] via-[#151735] to-[#0b0c1f] text-white overflow-hidden">
-      <img
-        src={HERO_PHOTO}
-        alt=""
+    <section className="relative isolate bg-[#151735] text-white overflow-hidden">
+      {/* Background: the truck close-up (photo 1). Darkened so the copy stays readable on every screen. */}
+      <picture className="absolute inset-0 -z-20">
+        <source
+          type="image/webp"
+          srcSet="/images/parkland-hero-close-640.webp 640w, /images/parkland-hero-close-1024.webp 1024w, /images/parkland-hero-close-1600.webp 1600w"
+          sizes="100vw"
+        />
+        <img
+          src="/images/parkland-hero-close-1024.webp"
+          alt=""
+          aria-hidden="true"
+          width="1024"
+          height="576"
+          className="w-full h-full object-cover object-center"
+          fetchPriority="high"
+        />
+      </picture>
+      <div
+        className="absolute inset-0 -z-10 bg-[#151735]/80 lg:bg-gradient-to-r lg:from-[#151735] lg:via-[#151735]/80 lg:to-[#151735]/45"
         aria-hidden="true"
-        onLoad={() => setPhotoLoaded(true)}
-        onError={() => setPhotoLoaded(false)}
-        className={`absolute inset-0 -z-20 w-full h-full object-cover ${photoLoaded ? '' : 'hidden'}`}
       />
-      {photoLoaded && <div className="absolute inset-0 -z-10 bg-black/60" aria-hidden="true" />}
 
       <div className="max-w-6xl mx-auto px-5 lg:px-8 pt-10 pb-12 lg:py-24 grid gap-8 lg:gap-x-12 lg:gap-y-8 lg:grid-cols-2 items-center">
         {/* Mobile order: headline, photo, CTAs. Desktop: headline and CTAs on the left, photo on the right. */}
@@ -102,7 +109,7 @@ function Hero() {
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.05] mb-4">
             Moving in <span className="text-[#e8475f]">Parkland?</span>
             <br />
-            Start with an in-home estimate.
+            Start with an <span className="whitespace-nowrap">in-home</span> estimate.
           </h1>
           <p className="text-lg text-white/85 max-w-md">
             Personal attention from the owner, Eduardo, for your Parkland home.
@@ -187,6 +194,35 @@ function Services() {
   );
 }
 
+function PhotoBand() {
+  return (
+    <section className="relative h-[240px] lg:h-[340px] overflow-hidden">
+      <picture className="absolute inset-0">
+        <source
+          type="image/webp"
+          srcSet="/images/parkland-band-sky-640.webp 640w, /images/parkland-band-sky-1024.webp 1024w, /images/parkland-band-sky-1600.webp 1600w"
+          sizes="100vw"
+        />
+        <img
+          src="/images/parkland-band-sky-1024.webp"
+          alt="We Move On Demand trucks parked in a driveway"
+          width="1024"
+          height="768"
+          loading="lazy"
+          decoding="async"
+          className="w-full h-full object-cover"
+        />
+      </picture>
+      <div className="absolute inset-0 bg-[#151735]/65" aria-hidden="true" />
+      <div className="relative h-full max-w-6xl mx-auto px-5 lg:px-8 flex items-center">
+        <p className="text-white text-2xl lg:text-4xl font-bold tracking-tight max-w-xl">
+          Licensed &amp; insured. Local and statewide Florida moving.
+        </p>
+      </div>
+    </section>
+  );
+}
+
 function WhyParkland() {
   const checks = [
     'Licensed & insured (FL reg. IM1733)',
@@ -213,7 +249,7 @@ function WhyParkland() {
             </div>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/60 mb-2">Local Authority</p>
             <h3 className="text-2xl font-bold mb-3">Parkland Chamber of Commerce</h3>
-            <p className="text-white/80 leading-relaxed mt-auto">{PARKLAND_CHAMBER_TEXT}</p>
+            <p className="text-white/80 leading-relaxed">{PARKLAND_CHAMBER_TEXT}</p>
           </div>
 
           {/* BBB: the trust badge, styled like the home page's A+ rating. */}
@@ -264,6 +300,22 @@ function PackingOptions() {
   return (
     <section className="bg-[#F3F3F1] py-16 lg:py-24">
       <div className="max-w-6xl mx-auto px-5 lg:px-8">
+        <picture className="block mb-12">
+          <source
+            type="image/webp"
+            srcSet="/images/parkland-protection-wrap-640.webp 640w, /images/parkland-protection-wrap-1024.webp 1024w"
+            sizes="(min-width: 1024px) 1024px, 100vw"
+          />
+          <img
+            src="/images/parkland-protection-wrap-1024.webp"
+            alt="Furniture wrapped in protective blankets and plastic before the move"
+            width="1024"
+            height="768"
+            loading="lazy"
+            decoding="async"
+            className="w-full h-56 md:h-72 object-cover rounded-3xl"
+          />
+        </picture>
         <div className="max-w-2xl mx-auto text-center mb-12">
           <p className="text-xs font-semibold uppercase tracking-[0.25em] text-gray-500 mb-3">Supplies</p>
           <h2 className="text-3xl lg:text-4xl font-bold tracking-tight text-[#0A0A0A] mb-4">Packing Options That Fit Your Move</h2>
@@ -318,6 +370,22 @@ function LocalConnection() {
     <section className="bg-[#151735] text-white py-16 lg:py-20">
       <div className="max-w-6xl mx-auto px-5 lg:px-8 grid md:grid-cols-2 gap-10 items-center">
         <div>
+          <picture className="block mb-6">
+            <source
+              type="image/webp"
+              srcSet="/images/parkland-fleet-front-640.webp 640w, /images/parkland-fleet-front-1024.webp 1024w"
+              sizes="(min-width: 1024px) 560px, 100vw"
+            />
+            <img
+              src="/images/parkland-fleet-front-1024.webp"
+              alt="Two We Move On Demand trucks parked in front of a home"
+              width="1024"
+              height="576"
+              loading="lazy"
+              decoding="async"
+              className="w-full h-48 object-cover rounded-3xl"
+            />
+          </picture>
           <p className="text-xs font-semibold uppercase tracking-[0.25em] text-white/60 mb-3">Local Connection</p>
           <h2 className="text-3xl font-bold tracking-tight mb-4">Serving Parkland and All of Florida</h2>
           <p className="text-white/80 leading-relaxed mb-4">
@@ -507,6 +575,22 @@ function Estimate() {
     <section id={ESTIMATE_ID} className="bg-[#F3F3F1] py-16 lg:py-24 scroll-mt-20">
       <div className="max-w-5xl mx-auto px-5 lg:px-8 grid lg:grid-cols-2 gap-10 items-start">
         <div>
+          <picture className="block mb-6">
+            <source
+              type="image/webp"
+              srcSet="/images/parkland-side-banner-640.webp 640w, /images/parkland-side-banner-1024.webp 1024w"
+              sizes="(min-width: 1024px) 560px, 100vw"
+            />
+            <img
+              src="/images/parkland-side-banner-1024.webp"
+              alt="We Move On Demand truck with its branding and phone number"
+              width="1024"
+              height="768"
+              loading="lazy"
+              decoding="async"
+              className="w-full h-48 object-cover rounded-3xl"
+            />
+          </picture>
           <p className="text-xs font-semibold uppercase tracking-[0.25em] text-gray-500 mb-3">Free &amp; No Obligation</p>
           <h2 className="text-3xl lg:text-4xl font-bold tracking-tight text-[#0A0A0A] mb-4">Request Your In-Home Estimate</h2>
           <p className="text-gray-600 leading-relaxed mb-6">
@@ -580,6 +664,7 @@ export default function ParklandPage() {
       <main>
         <Hero />
         <Services />
+        <PhotoBand />
         <WhyParkland />
         <PackingOptions />
         <LocalConnection />

@@ -22,6 +22,38 @@
     <meta property="og:image" content="https://wemoveondemand.com/images/eduardo-hero.webp" />
     <meta property="og:image:alt" content="Eduardo, owner of We Move On Demand" />
 
+    <!-- Hero photo is the largest above-the-fold image: start fetching it before the JS bundle. -->
+    <link
+      rel="preload"
+      as="image"
+      href="/images/parkland-hero-close-1024.webp"
+      imagesrcset="/images/parkland-hero-close-640.webp 640w, /images/parkland-hero-close-1024.webp 1024w, /images/parkland-hero-close-1600.webp 1600w"
+      imagesizes="100vw"
+      fetchpriority="high"
+    />
+    <!-- Structured data: local business identity for search and maps. Only facts already on the site. -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "MovingCompany",
+      "name": "We Move On Demand",
+      "url": "https://wemoveondemand.com/parkland",
+      "telephone": "+1-561-212-7570",
+      "email": "move@wemoveondemand.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "129 NW 13th Street, Suite 22",
+        "addressLocality": "Boca Raton",
+        "addressRegion": "FL",
+        "postalCode": "33432",
+        "addressCountry": "US"
+      },
+      "areaServed": [
+        { "@type": "City", "name": "Parkland, FL" },
+        { "@type": "State", "name": "Florida" }
+      ]
+    }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'" />
