@@ -79,6 +79,14 @@ function Hero() {
     <section className="relative isolate bg-[#151735] text-white overflow-hidden">
       {/* Background: the truck close-up (photo 1). Darkened so the copy stays readable on every screen. */}
       <picture className="absolute inset-0 -z-20">
+        {/* Mobile: the side view of the truck (photo 7), which reads well in a tall crop. */}
+        <source
+          media="(max-width: 1023px)"
+          type="image/webp"
+          srcSet="/images/parkland-side-banner-640.webp 640w, /images/parkland-side-banner-1024.webp 1024w, /images/parkland-side-banner-1600.webp 1600w"
+          sizes="100vw"
+        />
+        {/* Desktop: the truck close-up (photo 1). */}
         <source
           type="image/webp"
           srcSet="/images/parkland-hero-close-640.webp 640w, /images/parkland-hero-close-1024.webp 1024w, /images/parkland-hero-close-1600.webp 1600w"
@@ -90,7 +98,7 @@ function Hero() {
           aria-hidden="true"
           width="1024"
           height="576"
-          className="w-full h-full object-cover object-center"
+          className="w-full h-full object-cover object-[30%_center] lg:object-center"
           fetchPriority="high"
         />
       </picture>
@@ -122,16 +130,19 @@ function Hero() {
             className="absolute left-1/2 -translate-x-1/2 bottom-16 h-72 w-72 lg:h-96 lg:w-96 rounded-full bg-[#a02135]/35 blur-3xl"
             aria-hidden="true"
           />
-          <img
-            src="/images/eduardo-2-640.webp"
-            srcSet="/images/eduardo-2-480.webp 480w, /images/eduardo-2-640.webp 640w, /images/eduardo-2.webp 762w"
-            sizes="(min-width: 1024px) 420px, 80vw"
-            alt="Eduardo, owner of We Move On Demand"
-            className="relative h-[440px] sm:h-[500px] lg:h-[600px] w-auto drop-shadow-[0_25px_35px_rgba(0,0,0,0.45)] [mask-image:linear-gradient(to_bottom,black_78%,transparent)] [-webkit-mask-image:linear-gradient(to_bottom,black_78%,transparent)]"
-            width="640"
-            height="1720"
-            fetchPriority="high"
-          />
+          {/* Same framing as the old card: head to waist, with a soft fade at the cut. No white box. */}
+          <div className="relative w-[min(88vw,440px)] aspect-[4/5] overflow-hidden drop-shadow-2xl [mask-image:linear-gradient(to_bottom,black_88%,transparent)] [-webkit-mask-image:linear-gradient(to_bottom,black_88%,transparent)]">
+            <img
+              src="/images/eduardo-2-640.webp"
+              srcSet="/images/eduardo-2-480.webp 480w, /images/eduardo-2-640.webp 640w, /images/eduardo-2.webp 762w"
+              sizes="(min-width: 1024px) 440px, 88vw"
+              alt="Eduardo, owner of We Move On Demand"
+              className="absolute inset-0 w-full h-full object-cover object-top"
+              width="640"
+              height="1720"
+              fetchPriority="high"
+            />
+          </div>
         </div>
 
         <div className="lg:col-start-1 lg:row-start-2">
