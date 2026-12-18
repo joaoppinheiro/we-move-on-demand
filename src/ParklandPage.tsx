@@ -95,7 +95,7 @@ function Hero() {
         />
       </picture>
       <div
-        className="absolute inset-0 -z-10 bg-[#151735]/80 lg:bg-gradient-to-r lg:from-[#151735] lg:via-[#151735]/80 lg:to-[#151735]/45"
+        className="absolute inset-0 -z-10 bg-[#151735]/60 lg:bg-gradient-to-r lg:from-[#151735] lg:from-30% lg:via-[#151735]/60 lg:to-[#151735]/25"
         aria-hidden="true"
       />
 
@@ -116,19 +116,22 @@ function Hero() {
           </p>
         </div>
 
-        <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1 w-full max-w-[400px] mx-auto lg:max-w-none lg:mx-0">
-          <div className="relative aspect-[4/5] bg-white rounded-3xl overflow-hidden shadow-2xl">
-            <img
-              src="/images/eduardo-2-640.webp"
-              srcSet="/images/eduardo-2-480.webp 480w, /images/eduardo-2-640.webp 640w, /images/eduardo-2.webp 762w"
-              sizes="(min-width: 1024px) 520px, 90vw"
-              alt="Eduardo, owner of We Move On Demand"
-              className="absolute inset-0 w-full h-full object-cover object-top"
-              width="640"
-              height="1720"
-              fetchPriority="high"
-            />
-          </div>
+        <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1 relative flex justify-center lg:justify-end">
+          {/* Soft brand glow behind Eduardo, so the cutout separates from the photo without a box. */}
+          <div
+            className="absolute left-1/2 -translate-x-1/2 bottom-16 h-72 w-72 lg:h-96 lg:w-96 rounded-full bg-[#a02135]/35 blur-3xl"
+            aria-hidden="true"
+          />
+          <img
+            src="/images/eduardo-2-640.webp"
+            srcSet="/images/eduardo-2-480.webp 480w, /images/eduardo-2-640.webp 640w, /images/eduardo-2.webp 762w"
+            sizes="(min-width: 1024px) 420px, 80vw"
+            alt="Eduardo, owner of We Move On Demand"
+            className="relative h-[440px] sm:h-[500px] lg:h-[600px] w-auto drop-shadow-[0_25px_35px_rgba(0,0,0,0.45)] [mask-image:linear-gradient(to_bottom,black_78%,transparent)] [-webkit-mask-image:linear-gradient(to_bottom,black_78%,transparent)]"
+            width="640"
+            height="1720"
+            fetchPriority="high"
+          />
         </div>
 
         <div className="lg:col-start-1 lg:row-start-2">
